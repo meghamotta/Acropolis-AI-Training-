@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECE → Future-Ready Tech | Career Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d42;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 80px 40px 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(ellipse, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span.grad {
+    background: linear-gradient(135deg, #00d4ff, #7c3aed, #10b981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* TRACK TABS */
+  .tabs-wrap {
+    padding: 0 40px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .tab {
+    padding: 10px 24px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .tab:hover { border-color: var(--accent); color: var(--text); }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+    font-weight: 600;
+  }
+
+  /* MAIN CONTENT */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* YEAR SECTIONS */
+  .year-section {
+    margin-bottom: 48px;
+  }
+
+  .year-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .year-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 100px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .y2 .year-badge { background: rgba(0,212,255,0.15); color: var(--accent); border: 1px solid rgba(0,212,255,0.3); }
+  .y3 .year-badge { background: rgba(124,58,237,0.15); color: #a78bfa; border: 1px solid rgba(124,58,237,0.3); }
+  .y4 .year-badge { background: rgba(16,185,129,0.15); color: var(--accent3); border: 1px solid rgba(16,185,129,0.3); }
+  .yp .year-badge { background: rgba(245,158,11,0.15); color: var(--accent4); border: 1px solid rgba(245,158,11,0.3); }
+
+  .year-title {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .year-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* CARD GRID */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .card.cyan::before { background: var(--accent); }
+  .card.purple::before { background: var(--accent2); }
+  .card.green::before { background: var(--accent3); }
+  .card.amber::before { background: var(--accent4); }
+  .card.red::before { background: var(--accent5); }
+
+  .card:hover {
+    border-color: rgba(0,212,255,0.3);
+    transform: translateY(-2px);
+  }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .tag.cyan { background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid rgba(0,212,255,0.2); }
+  .tag.purple { background: rgba(124,58,237,0.1); color: #a78bfa; border: 1px solid rgba(124,58,237,0.2); }
+  .tag.green { background: rgba(16,185,129,0.1); color: var(--accent3); border: 1px solid rgba(16,185,129,0.2); }
+  .tag.amber { background: rgba(245,158,11,0.1); color: var(--accent4); border: 1px solid rgba(245,158,11,0.2); }
+  .tag.red { background: rgba(239,68,68,0.1); color: var(--accent5); border: 1px solid rgba(239,68,68,0.2); }
+
+  /* BOARDS SECTION */
+  .boards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .board-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .board-card:hover { border-color: rgba(0,212,255,0.4); background: rgba(0,212,255,0.04); }
+  .board-icon { font-size: 24px; margin-bottom: 8px; }
+  .board-name { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .board-level { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  .board-use { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+  /* PROJECTS */
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .project-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    transition: border-color 0.2s;
+  }
+  .project-item:hover { border-color: rgba(124,58,237,0.4); }
+
+  .project-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent2);
+    font-weight: 700;
+    margin-top: 2px;
+    min-width: 28px;
+  }
+
+  .project-body { flex: 1; }
+  .project-name { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .project-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  .project-stack {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  /* CAREER TRACKS */
+  .tracks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .track-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.2s;
+  }
+  .track-card:hover { transform: translateY(-3px); border-color: rgba(16,185,129,0.4); }
+
+  .track-icon { font-size: 32px; margin-bottom: 12px; }
+  .track-title { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .track-salary {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent3);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .track-roles { font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .track-roles span { display: block; }
+  .track-roles span::before { content: '→ '; color: var(--accent3); }
+
+  /* CERTIFICATIONS */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  .cert-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .cert-logo { font-size: 22px; min-width: 36px; text-align: center; }
+  .cert-name { font-size: 13px; font-weight: 700; color: var(--white); }
+  .cert-body { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .cert-priority {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .cert-priority.high { background: rgba(239,68,68,0.15); color: #f87171; }
+  .cert-priority.med { background: rgba(245,158,11,0.15); color: var(--accent4); }
+
+  /* SECTION HEADER */
+  .section-header {
+    margin-bottom: 20px;
+  }
+  .section-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .section-header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ALERT BOX */
+  .alert {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .alert span:first-child { font-size: 20px; flex-shrink: 0; }
+
+  /* TRACK TOGGLE */
+  .track-section { display: none; }
+  .track-section.visible { display: block; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer strong { color: var(--accent); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 48px 0;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 60px 20px 40px; }
+    .tabs-wrap { padding: 0 16px; }
+    .container { padding: 0 16px 60px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .tracks-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-eyebrow">eSkills Web LLP · Student Career Guide 2024–2028</span>
+  <h1>ECE → <span class="grad">Future-Ready Tech</span><br>Career Roadmap</h1>
+  <p class="hero-sub">For 2nd Year Electrical & Communication Engineering students. A year-by-year guide to mastering AI, IoT, Embedded Systems, and Full-Stack to land ₹8–30 LPA+ roles.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">3 Yrs</div><div class="stat-label">Structured Path</div></div>
+    <div class="stat"><div class="stat-num">5 Tracks</div><div class="stat-label">Career Options</div></div>
+    <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Must-Build Projects</div></div>
+    <div class="stat"><div class="stat-num">₹8–30L</div><div class="stat-label">Target CTC Range</div></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <button class="tab active" onclick="showTrack('all', this)">All Tracks</button>
+  <button class="tab" onclick="showTrack('iot', this)">🌐 IoT / Embedded</button>
+  <button class="tab" onclick="showTrack('ai', this)">🤖 AI / ML</button>
+  <button class="tab" onclick="showTrack('full', this)">💻 Full Stack</button>
+  <button class="tab" onclick="showTrack('boards', this)">🔌 Boards & Hardware</button>
+  <button class="tab" onclick="showTrack('career', this)">🎯 Career Tracks</button>
+</div>
+
+<div class="container">
+
+  <div class="alert">
+    <span>⚡</span>
+    <div>
+      <strong>Pro Tip for Students:</strong> ECE is the most powerful background for the next decade of tech. You understand both hardware AND software. AI at the edge, smart systems, autonomous devices — all need people who can bridge circuits and code. Don't just become "another coder" — your ECE edge is your superpower. Play to it.
+    </div>
+  </div>
+
+  <!-- ===== YEAR 2 ===== -->
+  <div class="track-section visible" id="track-all">
+
+  <div class="year-section y2">
+    <div class="year-header">
+      <div class="year-badge">Year 2 — Now</div>
+      <div class="year-title">Build the Foundation</div>
+      <div class="year-line"></div>
+    </div>
+    <div class="card-grid">
+      <div class="card cyan">
+        <span class="card-icon">🐍</span>
+        <div class="card-title">Python — Your Primary Language</div>
+        <div class="card-desc">Start here. Python runs AI models, controls hardware, processes signals, and builds APIs. This is non-negotiable for every ECE career path in 2025+.</div>
+        <div class="tag-list">
+          <span class="tag cyan">Basics + OOP</span>
+          <span class="tag cyan">NumPy & Pandas</span>
+          <span class="tag cyan">File I/O</span>
+          <span class="tag cyan">Matplotlib</span>
+        </div>
+      </div>
+
+      <div class="card cyan">
+        <span class="card-icon">⚡</span>
+        <div class="card-title">C / Embedded C</div>
+        <div class="card-desc">The language of microcontrollers. Memory management, registers, bit manipulation — all your firmware runs on this. Study from your ECE syllabus but go deeper.</div>
+        <div class="tag-list">
+          <span class="tag cyan">Pointers</span>
+          <span class="tag cyan">Bit Masking</span>
+          <span class="tag cyan">UART/SPI/I2C</span>
+          <span class="tag cyan">GPIO</span>
+        </div>
+      </div>
+
+      <div class="card cyan">
+        <span class="card-icon">🔌</span>
+        <div class="card-title">Arduino UNO — Start Here</div>
+        <div class="card-desc">Your first board. Learn digital/analog I/O, sensors (DHT11, ultrasonic, IR), motors, LCDs, and serial communication. Build at least 5 projects before moving on.</div>
+        <div class="tag-list">
+          <span class="tag cyan">Arduino IDE</span>
+          <span class="tag cyan">Sensors</span>
+          <span class="tag cyan">Actuators</span>
+          <span class="tag cyan">Serial Comm</span>
+        </div>
+      </div>
+
+      <div class="card cyan">
+        <span class="card-icon">🌐</span>
+        <div class="card-title">Web Basics — HTML, CSS, JS</div>
+        <div class="card-desc">Every IoT dashboard, every AI demo, every project showcase needs a frontend. Learn enough to build dashboards and display your sensor data visually.</div>
+        <div class="tag-list">
+          <span class="tag cyan">HTML/CSS</span>
+          <span class="tag cyan">JavaScript</span>
+          <span class="tag cyan">Fetch API</span>
+          <span class="tag cyan">DOM</span>
+        </div>
+      </div>
+
+      <div class="card cyan">
+        <span class="card-icon">🔧</span>
+        <div class="card-title">Git & Linux Basics</div>
+        <div class="card-desc">Every professional uses these. Git for version control, Linux for Raspberry Pi / Jetson Nano / servers. Without these you can't collaborate on any real project.</div>
+        <div class="tag-list">
+          <span class="tag cyan">Git + GitHub</span>
+          <span class="tag cyan">Linux CLI</span>
+          <span class="tag cyan">SSH</span>
+          <span class="tag cyan">Bash Scripts</span>
+        </div>
+      </div>
+
+      <div class="card cyan">
+        <span class="card-icon">🧮</span>
+        <div class="card-title">Math for AI — Start Early</div>
+        <div class="card-desc">Linear Algebra, Probability, and Calculus. You already study this in ECE — now connect it to ML. Matrices = neural networks. Fourier Transform = CNNs. Your advantage.</div>
+        <div class="tag-list">
+          <span class="tag cyan">Linear Algebra</span>
+          <span class="tag cyan">Probability</span>
+          <span class="tag cyan">Statistics</span>
+          <span class="tag cyan">Calculus</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== YEAR 3 ===== -->
+  <div class="year-section y3">
+    <div class="year-header">
+      <div class="year-badge">Year 3 — Core Specialization</div>
+      <div class="year-title">Go Deep in 1–2 Tracks</div>
+      <div class="year-line"></div>
+    </div>
+    <div class="card-grid">
+      <div class="card purple">
+        <span class="card-icon">🤖</span>
+        <div class="card-title">Machine Learning + Deep Learning</div>
+        <div class="card-desc">Scikit-learn for classical ML, then PyTorch/TensorFlow for neural networks. Focus on applications you'll actually use: image classification, object detection, time-series.</div>
+        <div class="tag-list">
+          <span class="tag purple">Scikit-learn</span>
+          <span class="tag purple">PyTorch</span>
+          <span class="tag purple">CNNs</span>
+          <span class="tag purple">YOLOv8</span>
+          <span class="tag purple">Transfer Learning</span>
+        </div>
+      </div>
+
+      <div class="card purple">
+        <span class="card-icon">🌐</span>
+        <div class="card-title">ESP32 + WiFi/BLE IoT</div>
+        <div class="card-desc">Graduate from Arduino to ESP32. WiFi + Bluetooth + dual-core + FreeRTOS + low power. This is the professional IoT chip. Learn MQTT, cloud integration, and OTA updates.</div>
+        <div class="tag-list">
+          <span class="tag purple">ESP32</span>
+          <span class="tag purple">MQTT</span>
+          <span class="tag purple">FreeRTOS</span>
+          <span class="tag purple">AWS IoT / Firebase</span>
+        </div>
+      </div>
+
+      <div class="card purple">
+        <span class="card-icon">🍓</span>
+        <div class="card-title">Raspberry Pi — Linux SBC</div>
+        <div class="card-desc">Your gateway to edge computing. Run Python scripts, OpenCV, Flask servers, and even lightweight AI models on Pi. Connect it to cloud or use as a local server.</div>
+        <div class="tag-list">
+          <span class="tag purple">Raspberry Pi 4/5</span>
+          <span class="tag purple">OpenCV</span>
+          <span class="tag purple">Flask API</span>
+          <span class="tag purple">Pi Camera</span>
+        </div>
+      </div>
+
+      <div class="card purple">
+        <span class="card-icon">👁️</span>
+        <div class="card-title">Computer Vision</div>
+        <div class="card-desc">The most in-demand AI skill for ECE students. Face detection, ANPR, object counting, defect detection — industries will pay for this. OpenCV + YOLO is your core stack.</div>
+        <div class="tag-list">
+          <span class="tag purple">OpenCV</span>
+          <span class="tag purple">YOLO</span>
+          <span class="tag purple">MediaPipe</span>
+          <span class="tag purple">Face Recognition</span>
+        </div>
+      </div>
+
+      <div class="card purple">
+        <span class="card-icon">☁️</span>
+        <div class="card-title">Cloud & Backend APIs</div>
+        <div class="card-desc">Build REST APIs with FastAPI or Node.js. Deploy on AWS / GCP / Azure. Connect IoT devices to cloud dashboards. Without this, your embedded projects stay offline.</div>
+        <div class="tag-list">
+          <span class="tag purple">FastAPI</span>
+          <span class="tag purple">Node.js</span>
+          <span class="tag purple">MongoDB</span>
+          <span class="tag purple">Docker</span>
+          <span class="tag purple">AWS Lambda</span>
+        </div>
+      </div>
+
+      <div class="card purple">
+        <span class="card-icon">🧠</span>
+        <div class="card-title">Generative AI Integration</div>
+        <div class="card-desc">Learn to use Gemini, Claude, and OpenAI APIs in your projects. AI-powered IoT — devices that speak, describe what they see, and respond intelligently. This is the future.</div>
+        <div class="tag-list">
+          <span class="tag purple">Gemini API</span>
+          <span class="tag purple">LangChain</span>
+          <span class="tag purple">Prompt Eng.</span>
+          <span class="tag purple">RAG Basics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== YEAR 4 ===== -->
+  <div class="year-section y4">
+    <div class="year-header">
+      <div class="year-badge">Year 4 — Industry Ready</div>
+      <div class="year-title">Advanced Projects + Placement Prep</div>
+      <div class="year-line"></div>
+    </div>
+    <div class="card-grid">
+      <div class="card green">
+        <span class="card-icon">🚀</span>
+        <div class="card-title">Edge AI — TinyML</div>
+        <div class="card-desc">Run ML models on microcontrollers. TensorFlow Lite on Arduino Nano 33 BLE Sense, or on ESP32-S3. Keyword spotting, gesture recognition, anomaly detection — all on-device.</div>
+        <div class="tag-list">
+          <span class="tag green">TFLite</span>
+          <span class="tag green">Arduino Nano BLE</span>
+          <span class="tag green">Edge Impulse</span>
+          <span class="tag green">ONNX</span>
+        </div>
+      </div>
+
+      <div class="card green">
+        <span class="card-icon">🎯</span>
+        <div class="card-title">NVIDIA Jetson Nano / Orin</div>
+        <div class="card-desc">GPU-powered edge AI board used in CCTV analytics, robotics, smart cameras. YOLOv8 + TensorRT + DeepStream. This puts you in a different league from regular coders.</div>
+        <div class="tag-list">
+          <span class="tag green">Jetson Nano</span>
+          <span class="tag green">TensorRT</span>
+          <span class="tag green">DeepStream</span>
+          <span class="tag green">CUDA Basics</span>
+        </div>
+      </div>
+
+      <div class="card green">
+        <span class="card-icon">📡</span>
+        <div class="card-title">Advanced Communication Protocols</div>
+        <div class="card-desc">LoRa for long-range IoT, Zigbee for mesh networks, 5G NR basics, industrial protocols like Modbus and CANbus. These are what differentiate telecom-ready ECE engineers.</div>
+        <div class="tag-list">
+          <span class="tag green">LoRa / LoRaWAN</span>
+          <span class="tag green">Zigbee</span>
+          <span class="tag green">5G NR</span>
+          <span class="tag green">MQTT + CoAP</span>
+        </div>
+      </div>
+
+      <div class="card green">
+        <span class="card-icon">🔒</span>
+        <div class="card-title">IoT Security</div>
+        <div class="card-desc">Every connected device is a potential attack surface. TLS for MQTT, secure boot, firmware signing, network segmentation. Increasingly asked in product company interviews.</div>
+        <div class="tag-list">
+          <span class="tag green">TLS / SSL</span>
+          <span class="tag green">Secure Boot</span>
+          <span class="tag green">OWASP IoT</span>
+          <span class="tag green">PKI Basics</span>
+        </div>
+      </div>
+
+      <div class="card green">
+        <span class="card-icon">⚙️</span>
+        <div class="card-title">MLOps + Model Deployment</div>
+        <div class="card-desc">Train a model, then actually deploy it. FastAPI inference servers, Docker containers, cloud inference on AWS SageMaker or Vertex AI. Bridges the gap between researcher and engineer.</div>
+        <div class="tag-list">
+          <span class="tag green">FastAPI</span>
+          <span class="tag green">Docker</span>
+          <span class="tag green">SageMaker</span>
+          <span class="tag green">CI/CD</span>
+        </div>
+      </div>
+
+      <div class="card green">
+        <span class="card-icon">📝</span>
+        <div class="card-title">DSA + System Design</div>
+        <div class="card-desc">For FAANG and product companies, you need Data Structures & Algorithms. Arrays, Trees, Graphs, DP. Plus basics of system design (IoT platforms, real-time data pipelines).</div>
+        <div class="tag-list">
+          <span class="tag green">LeetCode</span>
+          <span class="tag green">Arrays / Trees</span>
+          <span class="tag green">System Design</span>
+          <span class="tag green">OS Concepts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== POST GRAD ===== -->
+  <div class="year-section yp">
+    <div class="year-header">
+      <div class="year-badge">Post Grad — Specialize</div>
+      <div class="year-title">Expert Level or MS Prep</div>
+      <div class="year-line"></div>
+    </div>
+    <div class="card-grid">
+      <div class="card amber">
+        <span class="card-icon">🧬</span>
+        <div class="card-title">Agentic AI / LLM Engineering</div>
+        <div class="card-desc">Build AI agents that can use tools, browse the web, control IoT devices, and complete multi-step tasks. LangGraph, CrewAI, MCP protocol. The hottest skill in 2025–2026.</div>
+        <div class="tag-list">
+          <span class="tag amber">LangGraph</span>
+          <span class="tag amber">CrewAI</span>
+          <span class="tag amber">MCP</span>
+          <span class="tag amber">RAG + Vector DB</span>
+        </div>
+      </div>
+
+      <div class="card amber">
+        <span class="card-icon">🤖</span>
+        <div class="card-title">Robotics & ROS 2</div>
+        <div class="card-desc">Robot Operating System 2 is the industry standard for autonomous robots. Drones, robotic arms, autonomous vehicles. Combines your ECE hardware + software skills perfectly.</div>
+        <div class="tag-list">
+          <span class="tag amber">ROS 2</span>
+          <span class="tag amber">Gazebo Sim</span>
+          <span class="tag amber">Navigation Stack</span>
+          <span class="tag amber">SLAM</span>
+        </div>
+      </div>
+
+      <div class="card amber">
+        <span class="card-icon">🏭</span>
+        <div class="card-title">Industry 4.0 / Digital Twin</div>
+        <div class="card-desc">PLCs, SCADA, OPC-UA, and digital twin platforms (AWS IoT TwinMaker, Azure Digital Twins). Manufacturing sector is hungry for engineers who understand both OT and IT.</div>
+        <div class="tag-list">
+          <span class="tag amber">PLC / SCADA</span>
+          <span class="tag amber">OPC-UA</span>
+          <span class="tag amber">Digital Twin</span>
+          <span class="tag amber">Siemens TIA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- end track-all -->
+
+  <!-- ===== BOARDS SECTION ===== -->
+  <div class="track-section" id="track-boards">
+    <div class="section-header">
+      <h2>🔌 Boards & Hardware — Master Order</h2>
+      <p>Follow this sequence. Each board builds on the previous one's concepts.</p>
+    </div>
+    <div class="boards-grid">
+      <div class="board-card">
+        <div class="board-icon">🟢</div>
+        <div class="board-name">Arduino UNO</div>
+        <div class="board-level">Level 1 · Start Here</div>
+        <div class="board-use">Digital/Analog I/O, sensors, motors, LCD, serial comm. The "Hello World" of embedded.</div>
+      </div>
+      <div class="board-card">
+        <div class="board-icon">🔵</div>
+        <div class="board-name">ESP32 / ESP32-S3</div>
+        <div class="board-level">Level 2 · WiFi + BLE</div>
+        <div class="board-use">WiFi, Bluetooth, dual-core, FreeRTOS. Industry-standard IoT chip. Camera support in S3 variant.</div>
+      </div>
+      <div class="board-card">
+        <div class="board-icon">🍓</div>
+        <div class="board-name">Raspberry Pi 4/5</div>
+        <div class="board-level">Level 3 · Linux SBC</div>
+        <div class="board-use">Full Linux OS, Python, OpenCV, Flask. Run AI inference, ANPR, local servers.</div>
+      </div>
+      <div class="board-card">
+        <div class="board-icon">🟡</div>
+        <div class="board-name">Arduino Nano 33 BLE</div>
+        <div class="board-level">Level 3 · TinyML</div>
+        <div class="board-use">9-DOF IMU, BLE, TFLite support. Run ML models on-device. Edge Impulse compatible.</div>
+      </div>
+      <div class="board-card">
+        <div class="board-icon">🟠</div>
+        <div class="board-name">STM32 (Blue Pill/Nucleo)</div>
+        <div class="board-level">Level 4 · Industry Firmware</div>
+        <div class="board-use">Industry-standard ARM MCU. Used in automotive, medical, industrial. HAL + CubeIDE.</div>
+      </div>
+      <div class="board-card">
+        <div class="board-icon">⚫</div>
+        <div class="board-name">NVIDIA Jetson Nano</div>
+        <div class="board-level">Level 5 · Edge AI GPU</div>
+        <div class="board-use">128-core GPU for edge AI. YOLOv8, TensorRT, DeepStream. Smart CCTV and robotics.</div>
+      </div>
+      <div class="board-card">
+        <div class="board-icon">🔴</div>
+        <div class="board-name">FPGA (Basys 3 / Zynq)</div>
+        <div class="board-level">Level 5 · Advanced</div>
+        <div class="board-use">Verilog/VHDL hardware description. Signal processing, custom IP cores. For VLSI/FPGA roles.</div>
+      </div>
+      <div class="board-card">
+        <div class="board-icon">🟣</div>
+        <div class="board-name">LoRa Module (SX1276)</div>
+        <div class="board-level">Level 4 · Long Range IoT</div>
+        <div class="board-use">10km+ range wireless. Smart agriculture, city-wide sensor networks, asset tracking.</div>
+      </div>
+    </div>
+
+    <div class="alert" style="margin-top:24px;">
+      <span>💡</span>
+      <div><strong>Simulation First:</strong> Use <strong>Wokwi</strong> online simulator to prototype Arduino and ESP32 projects before buying hardware. Use <strong>Tinkercad Circuits</strong> for Arduino basics. Saves ₹500–2000 per wrong purchase.</div>
+    </div>
+  </div>
+
+  <!-- ===== AI TRACK ===== -->
+  <div class="track-section" id="track-ai">
+    <div class="section-header">
+      <h2>🤖 AI / ML Roadmap for ECE</h2>
+      <p>Computer Vision is your strongest differentiator. Start there, then expand.</p>
+    </div>
+    <div class="card-grid">
+      <div class="card cyan"><span class="card-icon">📊</span><div class="card-title">Python for Data Science</div><div class="card-desc">NumPy, Pandas, Matplotlib, Seaborn. Process sensor data, plot graphs, do EDA on datasets.</div><div class="tag-list"><span class="tag cyan">NumPy</span><span class="tag cyan">Pandas</span><span class="tag cyan">Matplotlib</span></div></div>
+      <div class="card purple"><span class="card-icon">🎓</span><div class="card-title">ML Fundamentals</div><div class="card-desc">Regression, classification, clustering. Scikit-learn. Understand bias/variance, overfitting, cross-validation.</div><div class="tag-list"><span class="tag purple">Scikit-learn</span><span class="tag purple">Linear Reg</span><span class="tag purple">SVM</span><span class="tag purple">KNN</span></div></div>
+      <div class="card purple"><span class="card-icon">🧠</span><div class="card-title">Deep Learning</div><div class="card-desc">Neural networks, CNNs, RNNs. PyTorch preferred. Understand backprop. Train on MNIST, CIFAR-10 first.</div><div class="tag-list"><span class="tag purple">PyTorch</span><span class="tag purple">CNNs</span><span class="tag purple">Backprop</span><span class="tag purple">Colab/Kaggle</span></div></div>
+      <div class="card red"><span class="card-icon">👁️</span><div class="card-title">Computer Vision — Core</div><div class="card-desc">OpenCV operations, YOLO object detection, face recognition, pose estimation with MediaPipe. Build 3 real projects.</div><div class="tag-list"><span class="tag red">OpenCV</span><span class="tag red">YOLOv8</span><span class="tag red">MediaPipe</span><span class="tag red">ANPR</span></div></div>
+      <div class="card green"><span class="card-icon">🗣️</span><div class="card-title">NLP + LLM Integration</div><div class="card-desc">Hugging Face transformers, Gemini/Claude API integration, RAG pipelines. Build AI-powered applications.</div><div class="tag-list"><span class="tag green">Hugging Face</span><span class="tag green">Gemini API</span><span class="tag green">LangChain</span><span class="tag green">ChromaDB</span></div></div>
+      <div class="card amber"><span class="card-icon">📦</span><div class="card-title">MLOps & Deployment</div><div class="card-desc">FastAPI for model serving, Docker for packaging, cloud deployment on AWS/GCP. Turn your models into products.</div><div class="tag-list"><span class="tag amber">FastAPI</span><span class="tag amber">Docker</span><span class="tag amber">HuggingFace Spaces</span></div></div>
+    </div>
+  </div>
+
+  <!-- ===== IOT TRACK ===== -->
+  <div class="track-section" id="track-iot">
+    <div class="section-header">
+      <h2>🌐 IoT / Embedded Systems Roadmap</h2>
+      <p>Build smart, connected, intelligent hardware systems.</p>
+    </div>
+    <div class="card-grid">
+      <div class="card cyan"><span class="card-icon">🔌</span><div class="card-title">Microcontroller Fundamentals</div><div class="card-desc">GPIO, ADC, PWM, timers, interrupts, UART/SPI/I2C. Understand these deeply — every board uses them.</div><div class="tag-list"><span class="tag cyan">C</span><span class="tag cyan">Arduino</span><span class="tag cyan">Registers</span><span class="tag cyan">Interrupts</span></div></div>
+      <div class="card purple"><span class="card-icon">📡</span><div class="card-title">Wireless Protocols</div><div class="card-desc">WiFi (ESP32), Bluetooth BLE, LoRa (long range), Zigbee (mesh), MQTT protocol. Know when to use which.</div><div class="tag-list"><span class="tag purple">WiFi</span><span class="tag purple">BLE</span><span class="tag purple">LoRa</span><span class="tag purple">MQTT</span></div></div>
+      <div class="card purple"><span class="card-icon">☁️</span><div class="card-title">IoT Cloud Platforms</div><div class="card-desc">AWS IoT Core, Google Firebase, ThingSpeak, Blynk, Node-RED. Send sensor data to cloud and visualize it.</div><div class="tag-list"><span class="tag purple">AWS IoT</span><span class="tag purple">Firebase</span><span class="tag purple">Node-RED</span><span class="tag purple">Grafana</span></div></div>
+      <div class="card green"><span class="card-icon">⚡</span><div class="card-title">RTOS & Multitasking</div><div class="card-desc">FreeRTOS on ESP32. Tasks, queues, semaphores, timers. Production IoT firmware always uses an RTOS.</div><div class="tag-list"><span class="tag green">FreeRTOS</span><span class="tag green">Tasks</span><span class="tag green">Semaphores</span><span class="tag green">Queues</span></div></div>
+      <div class="card green"><span class="card-icon">🏭</span><div class="card-title">Industrial IoT</div><div class="card-desc">Modbus RTU/TCP, OPC-UA, SCADA integration, PLC communication. Manufacturing sector is massive in India.</div><div class="tag-list"><span class="tag green">Modbus</span><span class="tag green">OPC-UA</span><span class="tag green">SCADA</span><span class="tag green">PLC</span></div></div>
+      <div class="card amber"><span class="card-icon">🔋</span><div class="card-title">Power Management</div><div class="card-desc">Deep sleep modes, battery-powered IoT, energy harvesting basics. Real products live on batteries — this matters.</div><div class="tag-list"><span class="tag amber">Deep Sleep</span><span class="tag amber">ULP</span><span class="tag amber">Solar IoT</span></div></div>
+    </div>
+  </div>
+
+  <!-- ===== FULL STACK TRACK ===== -->
+  <div class="track-section" id="track-full">
+    <div class="section-header">
+      <h2>💻 Full Stack — IoT Dashboard & AI Apps</h2>
+      <p>Build the frontend and backend for your IoT and AI projects.</p>
+    </div>
+    <div class="card-grid">
+      <div class="card cyan"><span class="card-icon">⚛️</span><div class="card-title">React.js</div><div class="card-desc">Build dashboards, data visualization UIs, and AI-powered web apps. Charts, real-time socket updates, responsive design.</div><div class="tag-list"><span class="tag cyan">React</span><span class="tag cyan">Hooks</span><span class="tag cyan">Socket.io</span><span class="tag cyan">Recharts</span></div></div>
+      <div class="card purple"><span class="card-icon">🟢</span><div class="card-title">Node.js + Express</div><div class="card-desc">Backend for IoT APIs. REST endpoints, MQTT broker integration, WebSocket for real-time data from sensors.</div><div class="tag-list"><span class="tag purple">Node.js</span><span class="tag purple">Express</span><span class="tag purple">WebSocket</span><span class="tag purple">MQTT Bridge</span></div></div>
+      <div class="card purple"><span class="card-icon">🗄️</span><div class="card-title">MongoDB + Time-Series DB</div><div class="card-desc">MongoDB for IoT data, InfluxDB for time-series sensor logs, Redis for caching real-time values.</div><div class="tag-list"><span class="tag purple">MongoDB</span><span class="tag purple">InfluxDB</span><span class="tag purple">Redis</span></div></div>
+      <div class="card green"><span class="card-icon">🐍</span><div class="card-title">FastAPI — AI Backend</div><div class="card-desc">Python-based API for ML model serving. Deploy your YOLO or classification model as an API endpoint.</div><div class="tag-list"><span class="tag green">FastAPI</span><span class="tag green">Pydantic</span><span class="tag green">OpenAPI</span><span class="tag green">Async</span></div></div>
+      <div class="card green"><span class="card-icon">🐳</span><div class="card-title">Docker + Cloud Deploy</div><div class="card-desc">Containerize your IoT + AI apps. Deploy to AWS EC2, Railway, or Render. CI/CD with GitHub Actions.</div><div class="tag-list"><span class="tag green">Docker</span><span class="tag green">GitHub Actions</span><span class="tag green">AWS EC2</span><span class="tag green">Nginx</span></div></div>
+      <div class="card amber"><span class="card-icon">📱</span><div class="card-title">React Native (Bonus)</div><div class="card-desc">Control IoT devices from your phone. Build a mobile app that shows sensor data and sends commands via API.</div><div class="tag-list"><span class="tag amber">React Native</span><span class="tag amber">Expo</span><span class="tag amber">BLE</span><span class="tag amber">Push Notif</span></div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== MUST-BUILD PROJECTS ===== -->
+  <div class="track-section visible" id="track-all-2">
+  <div class="section-header">
+    <h2>🔨 20 Must-Build Projects</h2>
+    <p>Build all of these across 3 years. These are interview-worthy and portfolio-ready.</p>
+  </div>
+  <div class="projects-list">
+    <div class="project-item"><div class="project-num">01</div><div class="project-body"><div class="project-name">Home Automation Dashboard</div><div class="project-desc">ESP32 + MQTT + Node-RED + React UI. Control lights, fans via web dashboard. Shows IoT + Full Stack integration.</div><div class="project-stack"><span class="tag cyan">ESP32</span><span class="tag purple">MQTT</span><span class="tag green">React</span></div></div></div>
+
+    <div class="project-item"><div class="project-num">02</div><div class="project-body"><div class="project-name">ANPR System (Number Plate Recognition)</div><div class="project-desc">Raspberry Pi + Pi Camera + OpenCV + EasyOCR. Detect vehicle plates, log to database. High real-world demand.</div><div class="project-stack"><span class="tag purple">OpenCV</span><span class="tag purple">EasyOCR</span><span class="tag green">Flask</span><span class="tag cyan">Raspberry Pi</span></div></div></div>
+
+    <div class="project-item"><div class="project-num">03</div><div class="project-body"><div class="project-name">Smart Traffic Light System</div><div class="project-desc">YOLOv8 vehicle counting on camera feed + GPIO-controlled LEDs. Dynamic signal timing based on density.</div><div class="project-stack"><span class="tag red">YOLOv8</span><span class="tag cyan">GPIO</span><span class="tag purple">Jetson Nano</span></div></div></div>
+
+    <div class="project-item"><div class="project-num">04</div><div class="project-body"><div class="project-name">AI Voice Assistant for IoT Control</div><div class="project-desc">Whisper speech-to-text + Gemini AI + MQTT commands. Say "turn on the fan" and ESP32 responds.</div><div class="project-stack"><span class="tag amber">Whisper</span><span class="tag amber">Gemini API</span><span class="tag purple">MQTT</span><span class="tag cyan">ESP32</span></div></div></div>
+
+    <div class="project-item"><div class="project-num">05</div><div class="project-body"><div class="project-name">LoRa-based Smart Agriculture</div><div class="project-desc">Soil moisture, temperature, humidity sensors → LoRa transmission → Gateway → Cloud dashboard. 2km+ range.</div><div class="project-stack"><span class="tag green">LoRa SX1276</span><span class="tag cyan">Arduino</span><span class="tag green">ThingSpeak</span></div></div></div>
+
+    <div class="project-item"><div class="project-num">06</div><div class="project-body"><div class="project-name">Fall Detection Wearable</div><div class="project-desc">MPU6050 IMU + ESP32 BLE + TinyML edge inference. Detect falls in elderly and alert caregivers via phone.</div><div class="project-stack"><span class="tag purple">TFLite</span><span class="tag cyan">ESP32 BLE</span><span class="tag amber">Edge Impulse</span></div></div></div>
+
+    <div class="project-item"><div class="project-num">07</div><div class="project-body"><div class="project-name">PCB Defect Detection</div><div class="project-desc">Train a CNN / YOLO model on PCB defect dataset. Real-time camera inspection. Industrial quality control demo.</div><div class="project-stack"><span class="tag red">YOLOv8</span><span class="tag purple">PyTorch</span><span class="tag green">FastAPI</span></div></div></div>
+
+    <div class="project-item"><div class="project-num">08</div><div class="project-body"><div class="project-name">Real-time Air Quality Monitor</div><div class="project-desc">MQ sensors + ESP32 + OLED + InfluxDB + Grafana. Live AQI dashboard with historical graphs.</div><div class="project-stack"><span class="tag cyan">ESP32</span><span class="tag green">InfluxDB</span><span class="tag green">Grafana</span></div></div></div>
+
+    <div class="project-item"><div class="project-num">09</div><div class="project-body"><div class="project-name">AI-Powered CCTV Analytics</div><div class="project-desc">Multi-camera object counting, crowd density, heatmap generation. Jetson Nano + YOLO + DeepStream pipeline.</div><div class="project-stack"><span class="tag red">DeepStream</span><span class="tag purple">Jetson Nano</span><span class="tag green">TensorRT</span></div></div></div>
+
+    <div class="project-item"><div class="project-num">10</div><div class="project-body"><div class="project-name">Gesture-Controlled Robot</div><div class="project-desc">MediaPipe hand tracking on laptop → commands via serial/BLE → motor controller on robot. No hardware remote needed.</div><div class="project-stack"><span class="tag amber">MediaPipe</span><span class="tag cyan">Arduino</span><span class="tag purple">BLE</span></div></div></div>
+
+    <div class="project-item"><div class="project-num">11</div><div class="project-body"><div class="project-name">Predictive Maintenance System</div><div class="project-desc">Vibration + temperature sensors on motor → LSTM model → predict failure before it happens. Industry 4.0 use case.</div><div class="project-stack"><span class="tag purple">LSTM</span><span class="tag cyan">ESP32</span><span class="tag green">AWS IoT</span></div></div></div>
+
+    <div class="project-item"><div class="project-num">12</div><div class="project-body"><div class="project-name">AI Coloring Book Generator (like MagicPages)</div><div class="project-desc">Upload child photo → Gemini AI generates cartoon-style coloring page → Cloudinary storage → React download UI.</div><div class="project-stack"><span class="tag amber">Gemini API</span><span class="tag green">Node.js</span><span class="tag cyan">Cloudinary</span><span class="tag purple">React</span></div></div></div>
+
+    <div class="project-item"><div class="project-num">13</div><div class="project-body"><div class="project-name">Smart Energy Meter</div><div class="project-desc">CT sensor + ESP32 + PZEM module. Measure power consumption per appliance. Cloud dashboard + bill prediction.</div><div class="project-stack"><span class="tag cyan">ESP32</span><span class="tag green">PZEM-004T</span><span class="tag purple">Firebase</span></div></div></div>
+
+    <div class="project-item"><div class="project-num">14</div><div class="project-body"><div class="project-name">Autonomous Line-Following Robot + AI</div><div class="project-desc">PID-controlled line follower + camera + YOLO for obstacle detection. Stop at red, go at green.</div><div class="project-stack"><span class="tag cyan">Arduino</span><span class="tag red">OpenCV</span><span class="tag amber">PID Control</span></div></div></div>
+
+    <div class="project-item"><div class="project-num">15</div><div class="project-body"><div class="project-name">Sign Language Recognition</div><div class="project-desc">MediaPipe hand landmarks + ML classifier → real-time ISL/ASL alphabet translation. Assistive tech for final year project.</div><div class="project-stack"><span class="tag amber">MediaPipe</span><span class="tag purple">Scikit-learn</span><span class="tag green">React UI</span></div></div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CAREER TRACKS -->
+  <div class="section-header">
+    <h2>🎯 5 Career Tracks You Can Target</h2>
+    <p>Pick 1–2 by Year 3 and go deep. Generalists struggle, specialists thrive.</p>
+  </div>
+  <div class="tracks-grid">
+    <div class="track-card">
+      <div class="track-icon">🤖</div>
+      <div class="track-title">AI/ML Engineer</div>
+      <div class="track-salary">₹10–30 LPA (2–3 years exp)</div>
+      <div class="track-roles">
+        <span>ML Engineer at product startups</span>
+        <span>Computer Vision Engineer</span>
+        <span>AI Engineer (LLM integration)</span>
+        <span>Research Scientist (with MS)</span>
+      </div>
+    </div>
+    <div class="track-card">
+      <div class="track-icon">🌐</div>
+      <div class="track-title">IoT / Embedded Engineer</div>
+      <div class="track-salary">₹8–20 LPA (2–3 years exp)</div>
+      <div class="track-roles">
+        <span>Firmware Engineer (STM32/ESP)</span>
+        <span>IoT Solutions Architect</span>
+        <span>Edge AI Developer</span>
+        <span>Embedded Linux Engineer</span>
+      </div>
+    </div>
+    <div class="track-card">
+      <div class="track-icon">🏭</div>
+      <div class="track-title">Industrial IoT / Industry 4.0</div>
+      <div class="track-salary">₹10–25 LPA (2–3 years exp)</div>
+      <div class="track-roles">
+        <span>Industrial Automation Engineer</span>
+        <span>SCADA/PLC Developer</span>
+        <span>Digital Twin Consultant</span>
+        <span>Predictive Maintenance Engineer</span>
+      </div>
+    </div>
+    <div class="track-card">
+      <div class="track-icon">📡</div>
+      <div class="track-title">5G / Telecom Engineer</div>
+      <div class="track-salary">₹8–18 LPA (2–3 years exp)</div>
+      <div class="track-roles">
+        <span>RF/5G Network Engineer</span>
+        <span>Protocol Stack Developer</span>
+        <span>Network Optimization Engineer</span>
+        <span>Private 5G Consultant</span>
+      </div>
+    </div>
+    <div class="track-card">
+      <div class="track-icon">💻</div>
+      <div class="track-title">Full Stack / Software Engineer</div>
+      <div class="track-salary">₹8–25 LPA (2–3 years exp)</div>
+      <div class="track-roles">
+        <span>MERN Stack Developer</span>
+        <span>IoT Dashboard Developer</span>
+        <span>Backend/API Engineer</span>
+        <span>SDE at product companies</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="section-header">
+    <h2>🏆 Certifications Worth Getting</h2>
+    <p>Prioritized — do HIGH priority ones first.</p>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-item">
+      <div class="cert-logo">🟠</div>
+      <div><div class="cert-name">AWS Certified Cloud Practitioner</div><div class="cert-body">Amazon Web Services · Foundational</div></div>
+      <div class="cert-priority high">HIGH</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-logo">🔵</div>
+      <div><div class="cert-name">TensorFlow Developer Certificate</div><div class="cert-body">Google · Deep Learning</div></div>
+      <div class="cert-priority high">HIGH</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-logo">🟢</div>
+      <div><div class="cert-name">NVIDIA Jetson AI Specialist</div><div class="cert-body">NVIDIA · Edge AI</div></div>
+      <div class="cert-priority high">HIGH</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-logo">🟡</div>
+      <div><div class="cert-name">Coursera ML Specialization</div><div class="cert-body">Andrew Ng / Stanford</div></div>
+      <div class="cert-priority high">HIGH</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-logo">🔴</div>
+      <div><div class="cert-name">AWS IoT Core Specialty</div><div class="cert-body">Amazon Web Services · IoT</div></div>
+      <div class="cert-priority med">MED</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-logo">🟣</div>
+      <div><div class="cert-name">Cisco CyberOps / IoT Security</div><div class="cert-body">Cisco · Network Security</div></div>
+      <div class="cert-priority med">MED</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-logo">⚫</div>
+      <div><div class="cert-name">NPTEL VLSI / Embedded Systems</div><div class="cert-body">IIT/NIT · Free + Certificate</div></div>
+      <div class="cert-priority high">HIGH</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-logo">🔵</div>
+      <div><div class="cert-name">Google Cloud Associate Cloud Eng.</div><div class="cert-body">Google Cloud · DevOps+ML</div></div>
+      <div class="cert-priority med">MED</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- QUICK GUIDE -->
+  <div class="section-header">
+    <h2>📅 Semester-by-Semester Quick Plan</h2>
+  </div>
+  <div class="projects-list">
+    <div class="project-item"><div class="project-num" style="color:var(--accent)">S3</div><div class="project-body"><div class="project-name">2nd Year Sem 1 — Foundation</div><div class="project-desc">Python basics → Git → Arduino UNO with 5 sensor projects → HTML/CSS/JS basics → Math for ML (NPTEL).</div></div></div>
+    <div class="project-item"><div class="project-num" style="color:var(--accent)">S4</div><div class="project-body"><div class="project-name">2nd Year Sem 2 — First Integration</div><div class="project-desc">ESP32 WiFi projects → MQTT + Node-RED → NumPy/Pandas → Scikit-learn ML basics → first GitHub portfolio project.</div></div></div>
+    <div class="project-item"><div class="project-num" style="color:#a78bfa">S5</div><div class="project-body"><div class="project-name">3rd Year Sem 1 — Deep Dive</div><div class="project-desc">Choose 1 track: CV or IoT Cloud. OpenCV + YOLOv8 OR Raspberry Pi + Flask + cloud. Build 2 portfolio projects.</div></div></div>
+    <div class="project-item"><div class="project-num" style="color:#a78bfa">S6</div><div class="project-body"><div class="project-name">3rd Year Sem 2 — Internship Ready</div><div class="project-desc">PyTorch deep learning OR advanced IoT (FreeRTOS, LoRa). Apply for internships. Gemini/Claude API integration. Start LeetCode.</div></div></div>
+    <div class="project-item"><div class="project-num" style="color:var(--accent3)">S7</div><div class="project-body"><div class="project-name">4th Year Sem 1 — Industry Level</div><div class="project-desc">Jetson Nano / TinyML / Industrial IoT. MLOps basics. DSA for placements. Contribute to 1 open source project.</div></div></div>
+    <div class="project-item"><div class="project-num" style="color:var(--accent3)">S8</div><div class="project-body"><div class="project-name">4th Year Sem 2 — Final Project + Placements</div><div class="project-desc">Full-scale final year project (must combine AI + IoT + full stack). Placement prep: DSA, system design, resume.</div></div></div>
+  </div>
+
+  </div><!-- end track-all-2 -->
+
+  <!-- CAREER TRACK SECTION (tab) -->
+  <div class="track-section" id="track-career">
+    <div class="section-header">
+      <h2>🎯 Career Tracks — Detailed Breakdown</h2>
+      <p>Pick your path based on what excites you most.</p>
+    </div>
+    <div class="tracks-grid">
+      <div class="track-card"><div class="track-icon">🤖</div><div class="track-title">AI/ML Engineer</div><div class="track-salary">₹10–30 LPA · High Demand</div><div class="track-roles"><span>ML Engineer at startups/FAANG</span><span>Computer Vision Engineer</span><span>LLM / AI Product Engineer</span><span>Research Engineer</span></div></div>
+      <div class="track-card"><div class="track-icon">🌐</div><div class="track-title">IoT / Embedded Engineer</div><div class="track-salary">₹8–20 LPA · Steady Demand</div><div class="track-roles"><span>Firmware Engineer</span><span>IoT Solutions Architect</span><span>Edge AI Developer</span><span>Embedded Linux Engineer</span></div></div>
+      <div class="track-card"><div class="track-icon">🏭</div><div class="track-title">Industry 4.0 / IIoT</div><div class="track-salary">₹10–25 LPA · PSU + MNC</div><div class="track-roles"><span>Industrial Automation Engineer</span><span>SCADA/PLC Developer</span><span>Digital Twin Consultant</span><span>Manufacturing AI Engineer</span></div></div>
+      <div class="track-card"><div class="track-icon">📡</div><div class="track-title">5G / Telecom</div><div class="track-salary">₹8–18 LPA · Airtel/Jio/Ericsson</div><div class="track-roles"><span>5G Network Engineer</span><span>RF Design Engineer</span><span>Protocol Stack Developer</span><span>O-RAN Developer</span></div></div>
+      <div class="track-card"><div class="track-icon">💻</div><div class="track-title">Full Stack Developer</div><div class="track-salary">₹8–25 LPA · Highest Openings</div><div class="track-roles"><span>MERN Stack Developer</span><span>IoT Dashboard Developer</span><span>Backend API Engineer</span><span>Product Engineer</span></div></div>
+    </div>
+  </div>
+
+</div><!-- container -->
+
+<footer>
+  Made for <strong>eSkills Web LLP</strong> Students · Indore, MP · eskillsweb.in<br>
+  <span style="margin-top:6px;display:block;">Roadmap valid 2024–2028 · Updated for AI + IoT + Edge Computing era</span>
+</footer>
+
+<script>
+  function showTrack(track, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+
+    if (track === 'all') {
+      document.querySelectorAll('.track-section').forEach(s => s.classList.remove('visible'));
+      document.getElementById('track-all').classList.add('visible');
+      document.getElementById('track-all-2').classList.add('visible');
+    } else {
+      document.querySelectorAll('.track-section').forEach(s => s.classList.remove('visible'));
+      const target = document.getElementById('track-' + track);
+      if (target) target.classList.add('visible');
+    }
+  }
+</script>
+
+</body>
+</html>
